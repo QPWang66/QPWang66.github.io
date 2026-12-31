@@ -1,0 +1,42 @@
+/* Hallmark | Things I Made, cabinet */
+/* The shelves stay still while one object wakes. */
+.exhibit { cursor: pointer }
+.exhibit text { font: 28px var(--serif); fill: var(--ink) }
+.exhibit:is(:hover,:focus-visible,.lit) text { fill: var(--red) }
+.exhibit:focus-visible { outline: 4px solid var(--red); outline-offset: -7px }
+.project-motif { display: block }
+.signal { opacity: 0 }
+.exhibit:is(:hover,:focus-visible,.lit) :is(.destination,.long-hand,.tuner,.signal,.fruit) { stroke: var(--red) }
+.exhibit:is(:hover,:focus-visible,.lit) .fruit { fill: var(--red) }
+@media (max-width: 760px) {
+  .exhibit text { font-size: 36px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit text { transition: fill .22s }
+  .short-hand, .long-hand { transform-origin: 839px 190px }
+  .boughs { transform-origin: 833px 540px }
+  .exhibit:is(:hover,:focus-visible,.lit) .itinerary { animation: trace-route 1.2s linear }
+  .exhibit:is(:hover,:focus-visible,.lit) .long-hand { animation: rewind 1.15s ease-in-out }
+  .exhibit:is(:hover,:focus-visible,.lit) .short-hand { animation: rewind 1.15s ease-in-out reverse }
+  .exhibit:is(:hover,:focus-visible,.lit) .tuner { animation: tune 1.2s }
+  .exhibit:is(:hover,:focus-visible,.lit) .signal { animation: broadcast .47s ease-out 3 }
+  .exhibit:is(:hover,:focus-visible,.lit) .boughs { animation: rustle .72s }
+  .exhibit:is(:hover,:focus-visible,.lit) .fruit { animation: windfall 1.65s ease-in both }
+}
+@keyframes trace-route { to { stroke-dashoffset: -81 } }
+@keyframes rewind { to { transform: rotate(-360deg) } }
+@keyframes tune { 30% { transform: translateX(45px) } 70% { transform: translateX(-23px) } }
+@keyframes broadcast { 40% { opacity: 1 } to { opacity: 0; transform: translate(-6px,-3px) } }
+@keyframes rustle { 20% { transform: rotate(-4deg) } 50% { transform: rotate(2deg) } 80% { transform: rotate(-1deg) } }
+@keyframes windfall {
+  30% { transform: translateY(0) }
+  60% { transform: translate(5px,87px) }
+  72% { transform: translate(10px,65px) }
+  83% { transform: translate(14px,87px) }
+  91% { transform: translate(17px,81px) }
+  100% { transform: translate(20px,87px) }
+}
+
+.hill { display:block; width:100%; touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
+.hill svg { width:100%; color:var(--ink) }
+.hill span { display:inline-block; padding:12px 0; text-decoration:underline; text-underline-offset:.24em }

@@ -1,0 +1,132 @@
+/* Hallmark | Things I Made, the turning cabinet */
+/* The wall stays blank until the figure pushes it. */
+:root {
+  --dusk:0%;
+  --sky:color-mix(in srgb,#f3ecdf,#d9cbd1 var(--dawn,0%));
+  --paper:color-mix(in srgb,var(--sky),var(--night-paper) var(--deep,0%));
+  --zenith:color-mix(in srgb,var(--paper),#7688ad var(--light,0%));
+  --horizon:color-mix(in srgb,var(--paper),#ffdbaf var(--light,0%));
+  --veil:rgb(36 35 31/.26);
+  --ink:#26231e;
+  --sun:#b35444;
+  --red:color-mix(in srgb,var(--sun),var(--night-red) var(--dusk));
+  --night-paper:#17202a;
+  --night-ink:#f1e8d5;
+  --night-red:#f99b78;
+  --serif:"Baskerville","Times New Roman",Times,serif;
+  --sans:"Helvetica Neue",Arial,sans-serif;
+}
+* { box-sizing:border-box }
+:root.twilit { --ink:var(--night-ink) }
+html,body { margin:0; overflow-x:clip }
+body {
+  background:linear-gradient(var(--zenith),var(--paper) 52%,var(--horizon) 81%,var(--paper));
+  color:var(--ink); font:1.25rem var(--serif)
+}
+a,button { color:inherit; font:inherit; cursor:pointer; text-decoration-thickness:1px; text-underline-offset:.24em }
+button { border:0; padding:0; background:none; min-height:44px }
+a:focus-visible,button:focus-visible,[tabindex="0"]:focus-visible { outline:2px solid var(--red); outline-offset:3px }
+a:hover,button:hover,a:active,button:active { color:var(--red) }
+button:disabled { opacity:.5; cursor:default }
+main:not(.scene) { margin:auto; width:min(92%,1280px); padding-block:2rem }
+.scene { position:relative; width:min(100%,160svh,1800px); margin:auto; min-height:100svh; display:grid; align-items:center }
+nav { position:absolute; z-index:3; top:clamp(10px,2vh,28px); inset-inline:3%; display:flex; align-items:center; gap:1em; font-size:clamp(17px,1.48vw,26px) }
+nav a { display:flex; align-items:center; min-height:44px; text-decoration:none }
+nav a:first-child { margin-right:auto; font-size:1.14em; letter-spacing:-.06em }
+.world { position:relative; width:100%; container-type:inline-size }
+#land { width:100%; display:block; overflow:hidden }
+#sun { cursor:grab; touch-action:none }
+#sun:active { cursor:grabbing }
+#wall,#person { cursor:pointer }
+#face { fill:url(#first-light) }
+.intro { z-index:1; position:absolute; top:42%; left:3.5%; pointer-events:none }
+.intro>* { pointer-events:auto }
+h1 { text-wrap:balance; font-weight:400; letter-spacing:-.042em; line-height:1.05; margin:0; overflow-wrap:break-word; min-width:0 }
+.intro h1 { font-size:4.45cqw; pointer-events:none }
+.intro a,.intro button { display:inline-flex; align-items:center; min-height:44px; font-size:clamp(19px,1.92cqw,34px); margin-top:1cqw; text-decoration:underline; text-decoration-thickness:1px }
+#push,#greet { position:absolute; transform:translate(-50%,-50%); min-width:44px; min-height:44px }
+#push { touch-action:pan-y; cursor:grab; left:61%; top:54%; width:51%; height:50% }
+#greet { left:25%; top:79%; width:5%; height:9% }
+#push:focus-visible { outline-offset:-1px }
+#sun:focus-visible { outline:2px solid var(--red); outline-offset:-8px; border-radius:50% }
+#sun:focus-visible .disc { stroke:var(--ink); stroke-width:2 }
+.note { font:15px/1.5 var(--sans); margin:1em 0 }
+.pages { display:flex; gap:1em; align-items:center }
+.pages button { margin:0 }
+dialog { width:min(90%,560px); max-height:85svh; padding:clamp(20px,4vw,52px); color:inherit; background:var(--paper); border:2px solid; transform:rotate(-.35deg) }
+dialog::backdrop { background:var(--veil) }
+dialog form { float:right }
+dialog h2 { font-size:2.2rem; font-weight:400; margin:0 0 .5em }
+dialog a { display:block; padding:12px 0; border-top:1px solid; overflow-wrap:anywhere }
+.detail { min-height:92svh; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6%; align-items:center; padding:10vh 3% }
+.detail h1 { font-size:clamp(3rem,7vw,6rem) }
+.detail p { max-width:36em; line-height:1.48 }
+.links { display:flex; flex-wrap:wrap; column-gap:1.25em }
+.links a { padding:12px 0 }
+.cover { cursor:zoom-in }
+.detail img,.detail svg { display:block; max-width:100%; max-height:56vh; margin:auto }
+.detail section { min-width:0; overflow-wrap:anywhere }
+@media (max-aspect-ratio: 6/5) {
+  nav { inset-inline:6% }
+  .scene { width:100%; align-content:center; justify-items:center; padding-top:72px }
+  .world { width:min(100%,max(260px,100svh - 160px)) }
+  .intro { position:relative; top:auto; left:6%; width:90%; margin-bottom:2cqw }
+  .intro h1 { font-size:clamp(38px,11cqw,82px) }
+  .intro a,.intro button { margin-top:0 }
+  .intro .note { margin:0 }
+  .pages { position:absolute; right:4%; bottom:0 }
+  #push { left:57%; top:59%; width:70%; height:43% }
+  .detail { display:flex; flex-direction:column; align-items:start; justify-content:center; gap:36px }
+  .detail svg { max-height:36svh; align-self:center }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important }
+}
+.picture { position:relative }
+h1:focus { outline:none }
+#stage[inert] { pointer-events:none }
+#push:active { cursor:grabbing }
+#sun:hover .disc { filter:brightness(1.05) }
+#wall:has(#shelves) { cursor:default }
+@media (max-aspect-ratio:6/5) {
+  .pages { bottom:auto; top:0 }
+  .scene { min-height:min(100svh,1040px) }
+}
+#sky { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2 }
+#sun { pointer-events:all }
+#sun .disc { fill:color-mix(in srgb,var(--sun),var(--night-ink) var(--dawn,0%)) }
+.night #sun:focus-visible .disc { stroke:var(--red) }
+#sun .rays { transform:scale(0); pointer-events:none }
+#sun:is(:hover,:focus-visible) .rays { opacity:1; transform:scale(1) }
+#sun:active .rays,.night #sun .rays { opacity:0 }
+@media (prefers-reduced-motion:no-preference) {
+  .rays { transition:opacity .2s,transform .32s }
+}
+
+.world:has(#thread.draw) .intro h1 { paint-order:stroke; -webkit-text-stroke:.4cqw var(--paper) }
+.world:has(#plane) .intro a { background:var(--paper) }
+#thread { stroke-dasharray:1; stroke-dashoffset:1 }
+#thread.draw { stroke-dashoffset:0 }
+@media (prefers-reduced-motion:no-preference) {
+  #thread.draw { transition:stroke-dashoffset .64s cubic-bezier(.25,.7,.3,1) }
+}
+#sun:focus:not(:focus-visible) { outline:none; -webkit-tap-highlight-color:transparent }
+#cast,#person > path:first-child { pointer-events:none }
+#greet { touch-action:none; cursor:grab }
+#greet:active { cursor:grabbing }
+#greet.perched { z-index:3; clip-path:inset(0 0 44% 0) }
+
+.intro { transform-origin:left center }
+#direct { transform-origin:right center }
+@media (prefers-reduced-motion:no-preference) {
+  .detail h1,.detail p,.links,dialog[open] a {
+    animation:unfold .42s cubic-bezier(.2,.7,.3,1) backwards;
+    transform-origin:left center
+  }
+  .detail p,dialog[open] a:nth-of-type(2) { animation-delay:.07s }
+  .links,dialog[open] a:nth-of-type(3) { animation-delay:.14s }
+  .links a,nav a,.intro a { transition:color .2s }
+}
+@keyframes unfold {
+  from { opacity:0; transform:translateX(-.28em) scaleX(.93) }
+}
