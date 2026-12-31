@@ -18,6 +18,28 @@ if (detail) {
     article.insertAdjacentHTML('beforeend', `<button class="hill" aria-label="Hold to push the boulder">${drawMotif(detail.motif)}
       <span>Hold to push</span></button>`)
     pushStone(article.querySelector('.hill'))
+  } else if (detail.screenshots) {
+    const strip = article.querySelector('.screens')
+    const pager = article.querySelector('.pager')
+    const [prev, count, next] = pager.children
+    const shots = [...strip.children]
+    function update() {
+      const step = shots[1].offsetLeft - shots[0].offsetLeft
+      const start = Math.round(strip.scrollLeft / step)
+      const end = Math.min(shots.length, start + Math.round(strip.clientWidth / step))
+      const range = end === start + 1 ? end : `${start+1}–${end}`
+      count.value = `${range} / ${shots.length}`
+      prev.disabled = strip.scrollLeft < 1
+      next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1
+    }
+    if (shots.length > 1) {
+      pager.hidden = false
+      prev.onclick = () => strip.scrollBy(-strip.clientWidth, 0)
+      next.onclick = () => strip.scrollBy(strip.clientWidth, 0)
+      strip.addEventListener('scroll', update)
+      window.addEventListener('resize', update)
+      update()
+    }
   } else if (!detail.cover) article.insertAdjacentHTML('beforeend', drawMotif(detail.motif))
 } else {
   startScene()
@@ -122,7 +144,7 @@ function startScene() {
     </div>
   </div>
   <dialog aria-labelledby="index-title"><form method="dialog"><button>Close</button></form>
-    <h2 id="index-title">Projects</h2>${projects.map(p=>`<a href="${projectLink(p)}">${escapeHTML(p.title)}${p.published?'':' (placeholder)'}</a>`).join('') || empty}
+    <h2 id="index-title">Projects</h2>${projects.map(p=>`<a href="${projectLink(p)}">${escapeHTML(p.title)}${p.screenshots ? `<small>${escapeHTML(p.description)}</small>` : ''}${p.published?'':' (placeholder)'}</a>`).join('') || empty}
   </dialog>`
   const find = selector => main.querySelector(selector)
   const stage = find('#stage'), land = find('#land'), sun = find('#sun')

@@ -130,3 +130,39 @@ h1:focus { outline:none }
 @keyframes unfold {
   from { opacity:0; transform:translateX(-.28em) scaleX(.93) }
 }
+
+/* Rooted’s photo album */
+.detail:has(.album) { grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr); padding-block:3rem 1rem; gap:5%; min-height:calc(100svh - 4rem) }
+.detail:has(.album) section { max-width:26rem }
+.detail:has(.album) p:first-of-type { font-size:clamp(1.5rem,2.3vw,2rem); line-height:1.18; text-wrap:balance; margin:.65em 0 1em }
+.detail:has(.album) p { text-wrap:pretty; font-size:clamp(1.125rem,1.5vw,1.25rem) }
+dialog a small { display:block; margin-top:.35em; font-size:1rem; line-height:1.3 }
+.album { width:min(100%,66svh); min-width:0; justify-self:end }
+.screens { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; gap:4%; scroll-padding-inline:1%; padding:8px 1% 20px }
+.screens::-webkit-scrollbar { display:none }
+.screens .cover { flex:0 0 48%; scroll-snap-align:start; border-radius:12% / 5.5% }
+.screens .cover:focus-visible { outline-offset:1px }
+.screens img { width:100%; aspect-ratio:1206 / 2622; max-height:none; border-radius:inherit; box-shadow:0 8px 16px -10px var(--veil) }
+.pager:not([hidden]) { display:flex; align-items:center; justify-content:center; gap:.5em }
+.pager button { width:44px; display:grid; place-items:center }
+.pager button::before { content:''; width:.48em; height:.48em; border:solid currentColor; border-width:1.5px 1.5px 0 0; transform:rotate(45deg) }
+.pager button:first-child::before { transform:rotate(-135deg) }
+.pager button:disabled { cursor:default; color:inherit; opacity:.32 }
+.pager output { min-width:5em; text-align:center; font:1rem var(--serif); font-variant-numeric:tabular-nums }
+@media (prefers-reduced-motion:no-preference) {
+  .screens { scroll-behavior:smooth }
+}
+@media (max-width:860px), (max-aspect-ratio:6/5) {
+  .detail:has(.album) { display:flex; flex-direction:column; align-items:center; gap:1rem; padding-top:3rem }
+  .detail:has(.album) section { max-width:34rem }
+  .album { width:min(100%,34rem) }
+}
+@media (max-width:540px) {
+  .detail:has(.album) section { display:contents }
+  .detail:has(.album) { align-items:stretch; gap:0 }
+  .detail:has(.album) h1 { font-size:3.6rem }
+  .detail:has(.album) p:first-of-type { margin:.45em 0 .8em }
+  .detail:has(.album) p:not(:first-of-type),.detail:has(.album) .links { order:1; margin:.8em 0 0 }
+  .screens { padding-inline:20.5%; gap:7%; margin-inline:-7.82%; padding-bottom:12px }
+  .screens .cover { flex-basis:100%; scroll-snap-align:center }
+}
